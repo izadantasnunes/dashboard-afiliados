@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Affiliate Operations Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-badge">M</div>
+      <div class="brand-copy">
+        <p class="eyebrow">Portfolio Case</p>
+        <h2>MEGA MILHÃO</h2>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <button class="nav-btn active" data-tab="dashboard">Dashboard</button>
+      <button class="nav-btn" data-tab="carteira">Afiliados</button>
+      <button class="nav-btn" data-tab="campanhas">Campanhas</button>
+      <button class="nav-btn" data-tab="financeiro">Financeiro</button>
+    </nav>
+
+    <div class="sidebar-card">
+      <p class="eyebrow">Resumo operacional</p>
+      <p>Dashboard desenhado para leitura executiva da carteira, priorizando receita, ativação, conversão e oportunidades de escala.</p>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <p class="topbar-eyebrow">Mega Milhão · Gestão de carteira de afiliados</p>
+        <h1 id="pageTitle">Dashboard</h1>
+        <p class="topbar-subtitle">Gestão estratégica de afiliados e performance comercial.</p>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="range-switch">
+          <button class="range-btn" data-range="24h">24h</button>
+          <button class="range-btn active" data-range="7d">7d</button>
+          <button class="range-btn" data-range="30d">30d</button>
+        </div>
+      </div>
+    </header>
+
+    <section id="view-dashboard" class="view active">
+      <section class="stats-grid">
+        <article class="stat-card">
+          <span class="stat-label">Receita Afiliados</span>
+          <strong class="stat-value" id="statRevenue">R$ 45.280,00</strong>
+          <span class="stat-sub">Comissão: R$ 13.584</span>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Afiliados Ativos</span>
+          <strong class="stat-value" id="statActives">170</strong>
+          <span class="stat-sub">Total: 342 parceiros</span>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Taxa de Ativação</span>
+          <strong class="stat-value" id="statActivation">49,7%</strong>
+          <span class="stat-sub">+15% novos ativos</span>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Conversão</span>
+          <strong class="stat-value" id="statConversion">4,8%</strong>
+          <span class="stat-sub">Vendas / Cliques</span>
+        </article>
+      </section>
+
+      <section class="content-grid top-grid">
+        <article class="panel panel-large">
+          <div class="panel-header">
+            <div>
+              <h3>Volume de Vendas & Receita</h3>
+              <p>Receita em destaque com leitura de evolução por período.</p>
+            </div>
+          </div>
+          <div class="chart-wrap"><canvas id="revenueChart"></canvas></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <div>
+              <h3>Tráfego por Canal</h3>
+              <p>Distribuição da operação por origem principal.</p>
+            </div>
+          </div>
+          <div class="chart-wrap pie-wrap"><canvas id="channelChart"></canvas></div>
+          <div class="legend" id="channelLegend"></div>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel">
+          <div class="panel-header">
+            <div>
+              <h3>Top Performance da Carteira</h3>
+              <p>Afiliados com maior volume de vendas e receita.</p>
+            </div>
+          </div>
+          <div class="stack-list" id="topAffiliates"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <div>
+              <h3>Status da Base</h3>
+              <p>Visão rápida da distribuição da carteira.</p>
+            </div>
+          </div>
+          <div class="status-list" id="baseStatus"></div>
+          <div class="alert-box">
+            <strong>Oportunidade de Ativação</strong>
+            <p>114 afiliados estão sem realizar vendas há mais de 30 dias. Recomendação: reengajar com kit de criativos e oferta atualizada.</p>
+          </div>
+        </article>
+      </section>
+    </section>
+
+    <section id="view-carteira" class="view">
+      <article class="panel">
+        <div class="panel-header">
+          <div>
+            <h3>Carteira de Afiliados</h3>
+            <p>Gestão de parceiros por status, vendas e receita.</p>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <input class="search-input" type="text" placeholder="Pesquisar parceiro..." />
+          <button class="primary-btn">Convidar Afiliado</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>Status</th>
+                <th>Vendas</th>
+                <th>Receita</th>
+                <th>Ação</th>
+              </tr>
+            </thead>
+            <tbody id="affiliateTable"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <section id="view-campanhas" class="view">
+      <section class="campaign-grid" id="campaignGrid"></section>
+    </section>
+
+    <section id="view-financeiro" class="view">
+      <section class="content-grid finance-grid">
+        <article class="balance-card">
+          <p class="eyebrow">Saldo Total</p>
+          <h3>R$ 31.696,00</h3>
+          <button class="light-btn">Solicitar Saque</button>
+        </article>
+
+        <article class="panel panel-large">
+          <div class="panel-header">
+            <div>
+              <h3>Últimas Movimentações</h3>
+              <p>Entradas e repasses da operação.</p>
+            </div>
+          </div>
+          <div class="movement-list" id="movementList"></div>
+        </article>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
